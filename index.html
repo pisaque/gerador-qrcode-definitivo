@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de QR Code Profissional</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-between font-sans">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 py-4 px-6 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-qrcode text-blue-600"></i>
+                QR Generator<span class="text-blue-600">Pro</span>
+            </h1>
+            <span class="text-xs bg-blue-50 text-blue-600 font-semibold px-2.5 py-1 rounded-full">Pro Version 2026</span>
+        </div>
+    </header>
+
+    <!-- [ESPAÇO ADSENSE 1] - Banner Horizontal Superior (Leaderboard) -->
+    <div class="max-w-5xl w-full mx-auto px-6 mt-6">
+        <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-4 flex flex-col items-center justify-center min-h-[90px] text-center">
+            <span class="text-[10px] tracking-wider text-slate-400 font-semibold uppercase mb-1">Anúncio / Publicidade</span>
+            <div class="text-slate-400 text-xs flex items-center gap-2">
+                <i class="fa-solid fa-rectangle-ad text-lg text-slate-300"></i>
+                <span>Espaço reservado para o Google AdSense (Banner 728x90)</span>
+            </div>
+            <!-- Insira seu código do AdSense aqui -->
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-5xl w-full mx-auto p-6 my-auto">
+        <div class="grid md:grid-cols-2 gap-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            
+            <!-- Coluna de Entrada de Dados -->
+            <div class="flex flex-col justify-between space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Criar QR Code</h2>
+                    <p class="text-slate-500 text-sm">Selecione uma categoria abaixo para gerar o seu código QR puro.</p>
+                </div>
+
+                <!-- Abas de Seleção -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-100 pb-4">
+                    <button type="button" onclick="mudarAba('link')" id="tab-link" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-blue-600 text-white shadow-sm">
+                        <i class="fa-solid fa-link"></i> Link
+                    </button>
+                    <button type="button" onclick="mudarAba('texto')" id="tab-texto" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-align-left"></i> Texto
+                    </button>
+                    <button type="button" onclick="mudarAba('whatsapp')" id="tab-whatsapp" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </button>
+                    <button type="button" onclick="mudarAba('redes')" id="tab-redes" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-share-nodes"></i> Redes Sociais
+                    </button>
+                    <button type="button" onclick="mudarAba('wifi')" id="tab-wifi" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-wifi"></i> Wi-Fi
+                    </button>
+                    <button type="button" onclick="mudarAba('pix')" id="tab-pix" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-money-bill-transfer"></i> Pix
+                    </button>
+                    <button type="button" onclick="mudarAba('email')" id="tab-email" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-envelope"></i> E-mail
+                    </button>
+                    <button type="button" onclick="mudarAba('vcard')" id="tab-vcard" class="px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+                        <i class="fa-solid fa-address-card"></i> vCard
+                    </button>
+                </div>
+
+                <!-- Formulários -->
+                <div class="space-y-4">
+                    
+                    <!-- Form 1: Link -->
+                    <div id="form-link" class="qr-form-container space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">URL do Link</label>
+                            <input type="url" id="input-link" placeholder="https://seu-site.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Form 2: Texto -->
+                    <div id="form-texto" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Texto Geral ou Mensagem</label>
+                            <textarea id="input-texto" placeholder="Digite o text que será codificado no QR Code..." rows="3" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-slate-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form 3: WhatsApp -->
+                    <div id="form-whatsapp" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">WhatsApp (com DDD)</label>
+                            <input type="tel" id="input-wa-phone" placeholder="Ex: 11999999999" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Mensagem Pronta (Opcional)</label>
+                            <textarea id="input-wa-message" placeholder="Olá!" rows="2" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form 4: Redes Sociais -->
+                    <div id="form-redes" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Escolha a Rede Social</label>
+                            <select id="select-rede" onchange="atualizarLabelRede()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="instagram">Instagram</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="youtube">YouTube</option>
+                                <option value="tiktok">TikTok</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="label-rede-input" class="block text-sm font-semibold text-slate-700 mb-2">Nome de Usuário (@)</label>
+                            <input type="text" id="input-rede-val" placeholder="seu.usuario" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        </div>
+                    </div>
+
+                    <!-- Form 5: Wi-Fi -->
+                    <div id="form-wifi" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Nome da Rede (SSID)</label>
+                            <input type="text" id="input-wifi-ssid" placeholder="MinhaRedeWifi" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Senha</label>
+                            <input type="password" id="input-wifi-pass" placeholder="********" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+
+                    <!-- Form 6: Pix -->
+                    <div id="form-pix" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Chave Pix</label>
+                            <input type="text" id="input-pix-key" placeholder="CPF, E-mail, Celular ou Chave Aleatória" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Nome do Beneficiário</label>
+                            <input type="text" id="input-pix-name" placeholder="Ex: João Silva" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+
+                    <!-- Form 7: E-mail -->
+                    <div id="form-email" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">E-mail de Destino</label>
+                            <input type="email" id="input-mail-to" placeholder="contato@empresa.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Form 8: vCard -->
+                    <div id="form-vcard" class="qr-form-container hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Nome / Empresa</label>
+                            <input type="text" id="input-vc-name" placeholder="Ex: João Silva" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Celular</label>
+                                <input type="tel" id="input-vc-phone" placeholder="Ex: 11999999999" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">E-mail</label>
+                                <input type="email" id="input-vc-email" placeholder="joao@email.com" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cores -->
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Cor do QR</label>
+                            <input type="color" id="qr-color" value="#0f172a" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Fundo</label>
+                            <input type="color" id="bg-color" value="#ffffff" class="w-full h-10 rounded-lg cursor-pointer border border-slate-200">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="generate-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-all shadow-md">
+                    Gerar QR Code
+                </button>
+            </div>
+
+            <!-- Coluna de Visualização e Anúncio Lateral -->
+            <div class="flex flex-col items-center justify-between border-t md:border-t-0 md:border-l border-slate-100 pt-8 md:pt-0 md:pl-8 space-y-6">
+                <!-- Área do QR Code -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-slate-150 inline-block">
+                        <div id="qrcode" class="bg-white p-4 rounded-xl shadow-inner flex items-center justify-center min-h-[200px] min-w-[200px]">
+                            <p id="placeholder-text" class="text-slate-400 text-sm text-center">O seu QR Code<br>aparecerá aqui</p>
+                        </div>
+                    </div>
+
+                    <button type="button" id="download-btn" class="hidden mt-6 bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-6 rounded-xl transition-all flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-download"></i> Salvar Imagem PNG
+                    </button>
+                </div>
+
+                <!-- [ESPAÇO ADSENSE 2] - Banner Lateral/Inferior Responsivo -->
+                <div class="w-full bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 flex flex-col items-center justify-center min-h-[150px] text-center">
+                    <span class="text-[9px] tracking-wider text-slate-400 font-semibold uppercase mb-1">Anúncio / Publicidade</span>
+                    <div class="text-slate-400 text-xs flex flex-col items-center gap-1.5">
+                        <i class="fa-solid fa-rectangle-ad text-lg text-slate-300"></i>
+                        <span>Espaço reservado para o Google AdSense (Bloco de Links / Quadrado)</span>
+                    </div>
+                    <!-- Insira seu código do AdSense aqui -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="py-6 border-t border-slate-100 bg-white">
+        <div class="max-w-5xl mx-auto px-6 text-center text-sm text-slate-400">
+            &copy; 2026 QR Generator Pro. Processamento local 100% otimizado.
+        </div>
+    </footer>
+
+    <!-- Biblioteca QR Code Estável -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- SCRIPT 1: Controle das Abas -->
+    <script>
+        var abaAtiva = "link";
+        
+        var coresAbas = {
+            link: "bg-blue-600 text-white shadow-sm",
+            texto: "bg-slate-700 text-white shadow-sm",
+            whatsapp: "bg-emerald-600 text-white shadow-sm",
+            redes: "bg-purple-600 text-white shadow-sm",
+            wifi: "bg-amber-500 text-white shadow-sm",
+            pix: "bg-teal-600 text-white shadow-sm",
+            email: "bg-indigo-600 text-white shadow-sm",
+            vcard: "bg-cyan-600 text-white shadow-sm"
+        };
+
+        function mudarAba(nomeAba) {
+            abaAtiva = nomeAba;
+
+            // Esconder todos os formulários
+            var formularios = document.getElementsByClassName("qr-form-container");
+            for (var i = 0; i < formularios.length; i++) {
+                formularios[i].classList.add("hidden");
+            }
+
+            // Mostrar o formulário selecionado
+            var formAlvo = document.getElementById("form-" + nomeAba);
+            if (formAlvo) {
+                formAlvo.classList.remove("hidden");
+            }
+
+            // Resetar botões
+            var botoes = document.querySelectorAll("[id^='tab-']");
+            botoes.forEach(function(btn) {
+                btn.className = "px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+
+            // Ativar botão clicado
+            var botaoAtivo = document.getElementById("tab-" + nomeAba);
+            if (botaoAtivo && coresAbas[nomeAba]) {
+                botaoAtivo.className = "px-3 py-2 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-all " + coresAbas[nomeAba];
+            }
+        }
+
+        function atualizarLabelRede() {
+            var select = document.getElementById("select-rede");
+            var label = document.getElementById("label-rede-input");
+            var input = document.getElementById("input-rede-val");
+
+            if (select.value === "instagram" || select.value === "tiktok") {
+                label.innerText = "Nome de Usuário (@)";
+                input.placeholder = "seu.usuario";
+            } else {
+                label.innerText = "Link do Perfil ou Canal";
+                input.placeholder = "https://...";
+            }
+        }
+    </script>
+
+    <!-- SCRIPT 2: Motor de Geração de QR Code Tradicional -->
+    <script>
+        var btnGerar = document.getElementById('generate-btn');
+        var containerQr = document.getElementById('qrcode');
+        var textoPlaceholder = document.getElementById('placeholder-text');
+        var btnDownload = document.getElementById('download-btn');
+
+        function crc16ccitt(str) {
+            var crc = 0xFFFF;
+            for (var c = 0; c < str.length; c++) {
+                crc ^= str.charCodeAt(c) << 8;
+                for (var i = 0; i < 8; i++) {
+                    if (crc & 0x8000) crc = (crc << 1) ^ 0x1021;
+                    else crc = crc << 1;
+                }
+            }
+            return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function limparTextoPix(t) {
+            return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+        }
+
+        function extrairPayload() {
+            if (abaAtiva === 'link') {
+                var url = document.getElementById('input-link').value.trim();
+                if (url && !/^https?:\/\//i.test(url)) {
+                    url = "https://" + url;
+                }
+                return url || null;
+            }
+            if (abaAtiva === 'texto') {
+                return document.getElementById('input-texto').value.trim() || null;
+            }
+            if (abaAtiva === 'whatsapp') {
+                var tel = document.getElementById('input-wa-phone').value.replace(/\D/g, '');
+                var msg = encodeURIComponent(document.getElementById('input-wa-message').value.trim());
+                return tel ? "https://wa.me/" + tel + (msg ? "?text=" + msg : "") : null;
+            }
+            if (abaAtiva === 'redes') {
+                var rede = document.getElementById("select-rede").value;
+                var val = document.getElementById("input-rede-val").value.trim();
+                if (!val) return null;
+                
+                if (rede === 'instagram') return "https://instagram.com/" + val.replace('@', '');
+                if (rede === 'tiktok') return "https://tiktok.com/@" + val.replace('@', '');
+                return val;
+            }
+            if (abaAtiva === 'wifi') {
+                var ssid = document.getElementById('input-wifi-ssid').value.trim();
+                var pass = document.getElementById('input-wifi-pass').value.trim();
+                return ssid ? "WIFI:S:" + ssid + ";T:WPA;P:" + pass + ";;" : null;
+            }
+            if (abaAtiva === 'pix') {
+                var key = document.getElementById('input-pix-key').value.trim();
+                var name = limparTextoPix(document.getElementById('input-pix-name').value.trim());
+                var city = "SAO PAULO";
+                if (!key || !name) return null;
+                name = name.substring(0, 25);
+                var pix = "00020126" + (18 + key.length).toString().padStart(2, '0') + "0014br.gov.bcb.pix01" + key.length.toString().padStart(2, '0') + key + "5204000053039865802BR" + "59" + name.length.toString().padStart(2, '0') + name + "60" + city.length.toString().padStart(2, '0') + city + "62070503***6304";
+                return pix + crc16ccitt(pix);
+            }
+            if (abaAtiva === 'email') {
+                var mail = document.getElementById('input-mail-to').value.trim();
+                return mail ? "mailto:" + mail : null;
+            }
+            if (abaAtiva === 'vcard') {
+                var n = document.getElementById('input-vc-name').value.trim();
+                var p = document.getElementById('input-vc-phone').value.trim();
+                var e = document.getElementById('input-vc-email').value.trim();
+                if (!n) return null;
+                return "BEGIN:VCARD\nVERSION:3.0\nN:" + n + "\nFN:" + n + "\nTEL;TYPE=CELL:" + p + "\nEMAIL:" + e + "\nEND:VCARD";
+            }
+            return null;
+        }
+
+        btnGerar.addEventListener('click', function() {
+            if (typeof QRCode === 'undefined') {
+                alert('Erro: biblioteca offline.');
+                return;
+            }
+
+            var payload = extrairPayload();
+            if (!payload) {
+                alert('Por favor, preencha os campos obrigatórios!');
+                return;
+            }
+
+            containerQr.innerHTML = '';
+            textoPlaceholder.style.display = 'none';
+
+            try {
+                new QRCode(containerQr, {
+                    text: payload,
+                    width: 250,
+                    height: 250,
+                    colorDark: document.getElementById('qr-color').value,
+                    colorLight: document.getElementById('bg-color').value,
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+
+                setTimeout(function() {
+                    if (containerQr.querySelector('img') || containerQr.querySelector('canvas')) {
+                        btnDownload.classList.remove('hidden');
+                    }
+                }, 150);
+
+            } catch (err) {
+                alert('Ocorreu um erro ao gerar o QR Code.');
+            }
+        });
+
+        btnDownload.addEventListener('click', function() {
+            var img = containerQr.querySelector('img');
+            var canvas = containerQr.querySelector('canvas');
+            
+            var link = document.createElement('a');
+            link.download = "qrcode_" + abaAtiva + ".png";
+            
+            if (img && img.src) {
+                link.href = img.src;
+            } else if (canvas) {
+                link.href = canvas.toDataURL("image/png");
+            } else {
+                return;
+            }
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    </script>
+</body>
+</html>
